@@ -1,0 +1,73 @@
+<view class="page-root {{isDarkMode ? 'dark-mode' : ''}}">
+  <view class="nav-safe-area" style="height: {{statusBarHeight + 44}}px;">
+    <text class="motto-txt">哪怕星光微弱，也要奔向远方</text>
+  </view>
+
+  <scroll-view scroll-y class="main-body">
+    <view class="top-actions">
+      <view class="search-bar"><icon type="search" size="14"/><text>搜索功能...</text></view>
+      <view class="theme-toggle" bindtap="toggleTheme">
+        <view class="toggle-dot"></view><text>{{isDarkMode?'深色':'浅色'}}</text>
+      </view>
+    </view>
+
+    <view class="hero-card">
+      <view class="card-head"><text>学业任务</text><text>距离截止时间</text></view>
+      <view class="card-title">计算机图形学大作业</view>
+      <view class="timer-row">
+        <view class="t-unit"><text class="v">02</text><text class="u">天</text></view>
+        <view class="t-unit"><text class="v">14</text><text class="u">时</text></view>
+      </view>
+    </view>
+
+    <view class="section-h">核心板块</view>
+    <view class="grid-layout">
+      <view class="grid-big" bindtap="toggleMenu">
+        <view class="big-content">
+          <text class="big-icon">🎡</text>
+          <text class="big-t">功能转盘</text>
+          <text class="big-s">点击呼出交互中心</text>
+        </view>
+      </view>
+      <view class="grid-sub">
+        <view class="sub-card" bindtap="executePunch">☀️ <text>早起打卡</text></view>
+        <view class="sub-card">🧪 <text>专注实验</text></view>
+      </view>
+    </view>
+
+    <view class="section-h">坚持记录</view>
+    <view class="stat-strip">
+      <view class="s-item"><text class="sv">12</text><text class="sl">专注(h)</text></view>
+      <view class="s-line"></view>
+      <view class="s-item"><text class="sv">{{punchCount}}</text><text class="sl">打卡天数</text></view>
+      <view class="s-line"></view>
+      <view class="s-item"><text class="sv">3.82</text><text class="sl">绩点</text></view>
+    </view>
+  </scroll-view>
+
+  <view class="wheel-mask {{showMenu ? 'active' : ''}}" bindtap="toggleMenu"></view>
+  <view class="wheel-panel {{showMenu ? 'open' : ''}}">
+    
+    <view class="wheel-indicator">
+      <view class="indicator-arrow"></view>
+      <text class="current-name">{{wheelTools[selectedIndex].name}}</text>
+    </view>
+
+    <view class="wheel-main" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd">
+      <view class="wheel-rotor" style="transform: rotate({{rotation}}deg)">
+        <view class="wheel-slot" wx:for="{{wheelTools}}" wx:key="index"
+              style="transform: rotate({{index * (360/wheelTools.length)}}deg) translateY(-280rpx)">
+          <view class="slot-inner {{selectedIndex == index ? 'on' : ''}}" 
+                style="transform: rotate({{-index * (360/wheelTools.length) - rotation}}deg)">
+            <text class="slot-icon">{{item.icon}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="wheel-center-deco">
+        <text class="center-icon">{{wheelTools[selectedIndex].icon}}</text>
+      </view>
+    </view>
+
+    <view class="wheel-confirm" catchtap="confirmSelect">确 认 进 入</view>
+  </view>
+</view>
